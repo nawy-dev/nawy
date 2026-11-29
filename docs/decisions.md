@@ -962,3 +962,11 @@ Format: `ID — title`, then status, date, decision, reason, rejected alternativ
 - Hit areas: invisible `::before` boxes (the look is unchanged) for the done checkbox (20 px to 37 px, it was below the WCAG 2.2 minimum of 24), star, close button, colour swatches, archive buttons, segmented options, tone preview, menu and install buttons. They measure 37 to 47 px by probing, all above 24 px; 44 px was not reached for the checkbox because its neighbours cover part of the box. Native `<select>` controls (38 px) were not changed because they cannot hold a pseudo-element.
 - Still open, a design choice: filled accent buttons and the active segment use white text on the accent (blue 3.8:1, orange 2.1:1). Two options were previewed to the owner: a darker fill with white text, or the same fill with dark text. Nothing changed until one is chosen.
 - Version: 1.64.0. The audit script is a throwaway; the unit test only checks that the tokens and hit-area rules exist.
+
+## 127. One brand accent instead of five (replaces the open choice of decision 126)
+
+- Decision: the accent picker (blue, green, purple, orange, pink) is removed. The app has one accent, the brand teal Hero `#29CAC0` from the identity colour sheet. Filled accent controls (add, send, save, active segment, primary and share buttons, undo, selection) put dark `--on-accent` (`#0b1f1e`) text on it, 9:1. Accent-coloured text and small icons use `--accent-ink`: `#29CAC0` in dark, `#0A6F69` in light (about 5:1 on every surface).
+- Why: the five accents could not all pass 4.5:1 with one text colour (white on orange was 2.1:1), and the owner allowed removing the accent for basic colours. One colour that is tested once is simpler than five that need a variant each.
+- Removed: the "لون ناوي" row in settings, `.color-btn` styles and hit areas, `data-accent` in `index.html`, `appearance.js` and the boot cache, the `nawyColor` strings, the per-accent token overrides. The share image reads `--accent-ink`.
+- Kept on purpose: `settings.accent` stays in the Core settings and in backups so old backups still import and merge; it is ignored. The brand mark and icons are unchanged (one colour, decisions 120 and 121).
+- Tests: a sanity test checks that there is no picker and that every filled accent rule uses `--on-accent`. Version: 1.65.0.

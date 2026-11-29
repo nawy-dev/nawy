@@ -23,7 +23,6 @@ function updateThemeColorMeta() {
 function applySettings() {
   document.documentElement.setAttribute("data-theme", resolveTheme());
   updateThemeColorMeta();
-  document.documentElement.setAttribute("data-accent", settings.accent);
   document.documentElement.setAttribute("data-font", settings.fontSize);
   document.documentElement.lang = settings.language;
   document.documentElement.dir = settings.language === "ar" ? "rtl" : "ltr";
@@ -33,7 +32,6 @@ function applySettings() {
       "nawy_boot_v1",
       JSON.stringify({
         theme: settings.theme,
-        accent: settings.accent,
         fontSize: settings.fontSize,
         language: settings.language
       })
@@ -50,7 +48,6 @@ function applySettings() {
   $("#taskInput").placeholder = $("#taskInput").value ? t("taskPlaceholder") : getComposerPlaceholder();
 
   $$(".segment[data-theme]").forEach(btn => btn.classList.toggle("active", btn.dataset.theme === settings.theme));
-  $$(".color-btn[data-accent]").forEach(btn => btn.classList.toggle("active", btn.dataset.accent === settings.accent));
   $$(".segment[data-font]").forEach(btn => btn.classList.toggle("active", btn.dataset.font === settings.fontSize));
   $$("[data-language]").forEach(btn => btn.classList.toggle("active", btn.dataset.language === settings.language));
 
@@ -89,14 +86,6 @@ function initSettingsControls() {
   $$(".segment[data-theme]").forEach(btn => {
     btn.addEventListener("click", () => {
       settings.theme = btn.dataset.theme;
-      saveSettings();
-      applySettings();
-    });
-  });
-
-  $$(".color-btn[data-accent]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      settings.accent = btn.dataset.accent;
       saveSettings();
       applySettings();
     });

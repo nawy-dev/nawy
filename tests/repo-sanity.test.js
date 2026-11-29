@@ -814,14 +814,22 @@ test("accessibility tokens: text uses --accent-ink and --danger-ink, small contr
     assert.ok(css.includes(token + ":"), token + " must be defined");
   assert.ok(!/^\s+color: #ef4444;$/m.test(css) && !/color: #ff6b6b;/.test(css), "danger text must use --danger-ink");
   assert.ok(!/^\s+color: var\(--accent\);$/m.test(css), "accent text must use --accent-ink");
-  for (const sel of [
-    ".task-checkbox",
-    ".task-star",
-    ".sheet-close-small",
-    ".color-btn",
-    ".archive-icon-btn",
-    ".segment"
-  ]) {
+  for (const sel of [".task-checkbox", ".task-star", ".sheet-close-small", ".archive-icon-btn", ".segment"]) {
     assert.ok(css.includes(`${sel}::before`), sel + " needs its hit-area box");
+  }
+});
+
+test("one brand accent: no accent picker, filled accent controls use dark --on-accent text", () => {
+  const css = read("styles.css");
+  const html = read("index.html");
+  assert.ok(!/data-accent/.test(html + css + read("appearance.js")), "the accent picker and data-accent are gone");
+  assert.ok(!html.includes("color-btn") && !css.includes(".color-btn"), "no colour swatches");
+  assert.match(css, /--accent: #29cac0;/);
+  assert.match(css, /--on-accent: #0b1f1e;/);
+  for (const sel of [".fab", ".send-btn", ".task-edit-save", ".segment.active", ".today-btn-primary", ".toast-undo"]) {
+    const rule = css.match(new RegExp(`^${sel.replace(/\./g, "\\.")} \\{[^}]*\\}`, "m"));
+    assert.ok(rule, sel + " rule exists");
+    assert.ok(rule[0].includes("color: var(--on-accent)"), sel + " must use dark text on the accent");
+    assert.ok(!/color: #fff/.test(rule[0]), sel + " must not use white on the accent");
   }
 });

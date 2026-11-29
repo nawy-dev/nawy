@@ -57,48 +57,17 @@ html {
   overscroll-behavior-y: none;
 }
 
-/* لون الأكسنت للنص والأيقونات الصغيرة: نفس الأكسنت في الداكن، وأغمق منه شوية في الفاتح عشان يعدّي تباين 4.5:1 (WCAG AA). الخلفيات والأزرار بتفضل var(--accent) */
+/* لون ناوي الأساسي (الفيروزي Hero من الهوية). مفيش منتقي أكسنت: لون واحد يعدّي التباين في كل مكان.
+   --accent للتعبئة والخطوط، و--on-accent النص الداكن فوق التعبئة (9:1)، و--accent-ink للنص والأيقونات الصغيرة:
+   نفسه في الداكن، وأغمق في الفاتح عشان يعدّي 4.5:1 (WCAG AA). */
 :root {
-  --accent-ink: var(--accent);
+  --accent: #29cac0;
+  --accent-soft: rgba(41, 202, 192, 0.12);
+  --accent-ink: #29cac0;
+  --on-accent: #0b1f1e;
 }
-html[data-accent="purple"] {
-  --accent-ink: #9468f8;
-}
-html[data-theme="light"][data-accent="blue"] {
-  --accent-ink: #3367d6;
-}
-html[data-theme="light"][data-accent="green"] {
-  --accent-ink: #0b7c56;
-}
-html[data-theme="light"][data-accent="purple"] {
-  --accent-ink: #7a51d8;
-}
-html[data-theme="light"][data-accent="orange"] {
-  --accent-ink: #956007;
-}
-html[data-theme="light"][data-accent="pink"] {
-  --accent-ink: #bd3a7a;
-}
-
-html[data-accent="blue"] {
-  --accent: #3d7bff;
-  --accent-soft: rgba(61, 123, 255, 0.1);
-}
-html[data-accent="green"] {
-  --accent: #10b981;
-  --accent-soft: rgba(16, 185, 129, 0.1);
-}
-html[data-accent="purple"] {
-  --accent: #8b5cf6;
-  --accent-soft: rgba(139, 92, 246, 0.1);
-}
-html[data-accent="orange"] {
-  --accent: #f59e0b;
-  --accent-soft: rgba(245, 158, 11, 0.12);
-}
-html[data-accent="pink"] {
-  --accent: #ec4899;
-  --accent-soft: rgba(236, 72, 153, 0.1);
+html[data-theme="light"] {
+  --accent-ink: #0a6f69;
 }
 
 html[data-font="small"] {
@@ -181,7 +150,7 @@ textarea {
 }
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .icon {
   width: 20px;
@@ -507,7 +476,7 @@ html[dir="rtl"] .section.collapsed .section-chevron {
 .task-checkbox .icon {
   width: 12px;
   height: 12px;
-  color: #fff;
+  color: var(--on-accent);
   opacity: 0;
   transform: scale(0.5);
   transition: all 0.2s ease;
@@ -630,7 +599,7 @@ html[dir="rtl"] .section.collapsed .section-chevron {
   height: var(--fab-size);
   border-radius: var(--radius-full);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -689,7 +658,7 @@ html[dir="rtl"] .section.collapsed .section-chevron {
   flex-shrink: 0;
   border-radius: var(--radius-full);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   display: grid;
   place-items: center;
   transition:
@@ -1405,7 +1374,7 @@ html[data-theme="light"] .action-task-preview {
 }
 .task-edit-save {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .task-edit-save:disabled {
   opacity: 0.4;
@@ -1524,48 +1493,8 @@ html[data-theme="light"] .action-task-preview {
 }
 .segment.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
-.colors {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.color-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-full);
-  border: 2px solid var(--surface);
-  outline: 1px solid var(--border);
-  position: relative;
-  cursor: pointer;
-}
-.color-btn.active::after {
-  content: "✓";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-}
-.color-btn.blue {
-  background: #3d7bff;
-}
-.color-btn.green {
-  background: #10b981;
-}
-.color-btn.purple {
-  background: #8b5cf6;
-}
-.color-btn.orange {
-  background: #f59e0b;
-}
-.color-btn.pink {
-  background: #ec4899;
-}
-
 .toggle-switch {
   position: relative;
   width: 50px;
@@ -1741,7 +1670,7 @@ html[data-theme="light"] .toastify {
   padding: 0 12px;
   border-radius: 11px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 12px;
   font-weight: 800;
 }
@@ -2121,7 +2050,7 @@ html[data-theme="light"] .toastify {
 }
 .today-btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .today-btn-secondary {
   background: transparent;
@@ -2326,7 +2255,7 @@ html[data-theme="light"] .toastify {
 }
 .today-action.share {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .today-search {
@@ -2401,7 +2330,7 @@ html[data-theme="light"] .toastify {
 .today-pick-row.selected .today-pick-radio .icon {
   width: 12px;
   height: 12px;
-  color: #fff;
+  color: var(--on-accent);
 }
 .today-pick-text {
   font-size: var(--fs-sm);
@@ -2850,7 +2779,6 @@ html[dir="rtl"] .brand {
 .task-checkbox::before,
 .task-star::before,
 .sheet-close-small::before,
-.color-btn::before,
 .archive-icon-btn::before,
 .segment::before,
 .tone-preview::before,
@@ -2868,7 +2796,6 @@ html[dir="rtl"] .brand {
 .sheet-close-small::before {
   inset: -8px;
 }
-.color-btn::before,
 .archive-icon-btn::before,
 .segment::before {
   inset: -8px 0;

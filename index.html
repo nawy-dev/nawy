@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="booting" data-theme="dark" data-accent="blue" data-font="medium">
+<html lang="ar" dir="rtl" class="booting" data-theme="dark" data-font="medium">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -36,7 +36,6 @@
             metaThemeColors[i].setAttribute("content", resolvedColor);
           }
         }
-        if (b.accent) h.setAttribute("data-accent", b.accent);
         if (b.fontSize) h.setAttribute("data-font", b.fontSize);
         if (b.language) {
           h.lang = b.language;
@@ -52,7 +51,7 @@
   <title>ناوي</title>
   
   <!-- PWA -->
-  <link rel="manifest" href="manifest.json?v=1.64.0">
+  <link rel="manifest" href="manifest.json?v=1.65.0">
   <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -71,18 +70,18 @@
   <!-- Dexie.js (IndexedDB wrapper) -->
   <script src="./dexie.min.js"></script>
   <!-- Nawy data core (schema, merge, export format) -->
-  <script src="./nawy-data.js?v=1.64.0"></script>
+  <script src="./nawy-data.js?v=1.65.0"></script>
   <!-- Nawy storage interface (the only place that talks to Dexie) -->
-  <script src="./nawy-storage.js?v=1.64.0"></script>
+  <script src="./nawy-storage.js?v=1.65.0"></script>
   <!-- Nawy backup interface (BackupProvider + Google Drive adapter) -->
-  <script src="./nawy-backup.js?v=1.64.0"></script>
+  <script src="./nawy-backup.js?v=1.65.0"></script>
   <!-- واجهة React لشاشة الأرشيف (مولَّدة من src/ui/archive). اختيارية: لو مش موجودة بيشتغل الرسم الاحتياطي. بتتحمّل من app.js بعد أول رسم (loadUiBundle) عشان ماتأخّرش فتح التطبيق -->
-  <link rel="prefetch" as="script" id="nawyUiLink" href="./nawy-ui.js?v=1.64.0">
+  <link rel="prefetch" as="script" id="nawyUiLink" href="./nawy-ui.js?v=1.65.0">
   <!-- Google Drive OAuth configuration and Identity Services -->
   <script src="./google-drive-config.js"></script>
   <!-- سكربت Google Identity بيتحمّل عند الحاجة بس (loadGoogleIdentity) مش عند فتح التطبيق -->
 
-  <link rel="stylesheet" href="./styles.css?v=1.64.0">
+  <link rel="stylesheet" href="./styles.css?v=1.65.0">
 </head>
 <body>
   <div class="app">
@@ -374,16 +373,6 @@
             </div>
           </div>
           <div class="setting-row">
-            <div class="setting-name" data-i18n="nawyColor">لون ناوي</div>
-            <div class="colors">
-              <button class="color-btn blue active" data-accent="blue" type="button" aria-label="أزرق"></button>
-              <button class="color-btn green" data-accent="green" type="button" aria-label="أخضر"></button>
-              <button class="color-btn purple" data-accent="purple" type="button" aria-label="بنفسجي"></button>
-              <button class="color-btn orange" data-accent="orange" type="button" aria-label="برتقالي"></button>
-              <button class="color-btn pink" data-accent="pink" type="button" aria-label="وردي"></button>
-            </div>
-          </div>
-          <div class="setting-row">
             <div class="setting-name" data-i18n="fontSize">حجم الخط</div>
             <div class="segmented">
               <button class="segment" data-font="small" type="button" data-i18n="small">صغير</button>
@@ -520,29 +509,29 @@
 
   <input type="file" id="importFileInput" accept=".json" style="display:none;">
 
-  <script src="./translations.js?v=1.64.0"></script>
-  <script type="module" src="./sounds.js?v=1.64.0"></script>
-  <script type="module" src="./share.js?v=1.64.0"></script>
-  <script src="./overlays.js?v=1.64.0"></script>
-  <script src="./reminders.js?v=1.64.0"></script>
-  <script src="./task-actions.js?v=1.64.0"></script>
-  <script src="./backup-restore.js?v=1.64.0"></script>
-  <script src="./archive-stats.js?v=1.64.0"></script>
-  <script src="./appearance.js?v=1.64.0"></script>
-  <script src="./composer.js?v=1.64.0"></script>
-  <script src="./backup-status.js?v=1.64.0"></script>
-  <script src="./today.js?v=1.64.0"></script>
-  <script src="./task-sheet.js?v=1.64.0"></script>
-  <script src="./list-view.js?v=1.64.0"></script>
-  <script src="./feedback.js?v=1.64.0"></script>
-  <script src="./error-log.js?v=1.64.0"></script>
-  <script src="./sheet-gestures.js?v=1.64.0"></script>
-  <script src="./banners.js?v=1.64.0"></script>
-  <script src="./update.js?v=1.64.0"></script>
-  <script src="./touch-gestures.js?v=1.64.0"></script>
-  <script type="module" src="./tombstones.js?v=1.64.0"></script>
-  <script type="module" src="./date-format.js?v=1.64.0"></script>
-  <script type="module" src="./archive-view.js?v=1.64.0"></script>
-  <script src="./app.js?v=1.64.0"></script>
+  <script src="./translations.js?v=1.65.0"></script>
+  <script type="module" src="./sounds.js?v=1.65.0"></script>
+  <script type="module" src="./share.js?v=1.65.0"></script>
+  <script src="./overlays.js?v=1.65.0"></script>
+  <script src="./reminders.js?v=1.65.0"></script>
+  <script src="./task-actions.js?v=1.65.0"></script>
+  <script src="./backup-restore.js?v=1.65.0"></script>
+  <script src="./archive-stats.js?v=1.65.0"></script>
+  <script src="./appearance.js?v=1.65.0"></script>
+  <script src="./composer.js?v=1.65.0"></script>
+  <script src="./backup-status.js?v=1.65.0"></script>
+  <script src="./today.js?v=1.65.0"></script>
+  <script src="./task-sheet.js?v=1.65.0"></script>
+  <script src="./list-view.js?v=1.65.0"></script>
+  <script src="./feedback.js?v=1.65.0"></script>
+  <script src="./error-log.js?v=1.65.0"></script>
+  <script src="./sheet-gestures.js?v=1.65.0"></script>
+  <script src="./banners.js?v=1.65.0"></script>
+  <script src="./update.js?v=1.65.0"></script>
+  <script src="./touch-gestures.js?v=1.65.0"></script>
+  <script type="module" src="./tombstones.js?v=1.65.0"></script>
+  <script type="module" src="./date-format.js?v=1.65.0"></script>
+  <script type="module" src="./archive-view.js?v=1.65.0"></script>
+  <script src="./app.js?v=1.65.0"></script>
 </body>
 </html>

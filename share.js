@@ -36,7 +36,7 @@ export function shareAsImage(task, options) {
   const { isDark } = options;
   const bg = isDark ? "#0F1115" : "#FAF9F7";
   const textColor = isDark ? "#E5E7EB" : "#1A1A1A";
-  const accentColor = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#3D7BFF";
+  const accentColor = getComputedStyle(document.documentElement).getPropertyValue("--accent-ink").trim() || "#29CAC0";
 
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, canvas.width, canvas.height);

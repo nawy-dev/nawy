@@ -36,7 +36,7 @@ function showUpdateBanner() {
 
   updateBanner.innerHTML = `
         <span style="flex:1;">${t("updateAvailable")}</span>
-        <button id="updateNowBtn" style="min-height:36px;padding:0 12px;border-radius:8px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;">${t("updateNow")}</button>
+        <button id="updateNowBtn" style="min-height:36px;padding:0 12px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;">${t("updateNow")}</button>
       `;
 
   document.body.appendChild(updateBanner);

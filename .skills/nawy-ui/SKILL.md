@@ -23,7 +23,7 @@ description: Nawy UI rules: Arabic-first RTL/LTR, logical CSS, localization, des
 - Source of truth is `brand/SPEC.md`; `python3 brand/make-derived-icons.py` draws every icon and every SVG in `brand/svg/` from one geometry. Do not hand-edit the generated files.
 - The mark is the one-colour noon grid: a 3x3 grid with six squares lit (top-centre, the two sides of the middle row, the whole bottom row) and an empty centre. Primary is white on black; black on white is the light variant. No colour grid, no ghost squares, no gradients, outlines or shadows.
 - Safe zones: the maskable icon's mark fits inside 0.37 of the width from the centre, the monochrome icon inside 0.33; never replace them with a scaled copy of the 512 icon. Up to 48 px the larger mark is used.
-- The header mark is the same shape in `currentColor`. The in-app accent follows the user's choice (blue by default); the brand mark does not.
+- The header mark is the same shape in `currentColor`. The app has one accent, the brand teal `#29CAC0` (`--accent`); text on it is the dark `--on-accent`, and accent-coloured text uses `--accent-ink` (darker in light mode). There is no accent picker (decision 127).
 
 ## Motion
 
