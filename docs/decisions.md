@@ -979,3 +979,12 @@ Format: `ID — title`, then status, date, decision, reason, rejected alternativ
 - Why: the one-word title and missing social metadata made search results and shared links ambiguous, especially beside unrelated brands also named Nawy. The wording stays limited to what this app does: daily intentions and tasks, Arabic-first, offline, with data on the device.
 - Network rule: canonical and social metadata are not fetched when the app opens. The startup-network sanity test now exempts only `rel="canonical"` links and still rejects every external script, stylesheet, font, import, or CSS URL.
 - Version: 1.65.1.
+
+## 129 — Dedicated 1200x630 social cover replaces the temporary icon (updates decision 128)
+
+- Status: accepted
+- Date: 2026-12-12
+- Decision: the approved dedicated cover ships as `og-cover.png` at the site root (published automatically by `scripts/build-site.js`, like the other root images) and is the `og:image` / `twitter:image` at 1200x630 with `summary_large_image`, replacing the temporary `icon-512.png` preview from decision 128. The icon itself is unchanged and stays in the manifest, notifications and `APP_SHELL`.
+- Why: a 512x512 icon preview is small and square in link shares; a dedicated 1200x630 cover is the size Facebook and X render as a large card.
+- Network/offline rule: the cover is fetched only by link-preview crawlers, never when the app opens, so it is deliberately not precached in `APP_SHELL` and adds nothing to the offline shell or startup. Canonical/OG/Twitter metadata remain exempt from the startup-network test exactly as in decision 128.
+- Version: 1.65.2.

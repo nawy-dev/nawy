@@ -407,10 +407,10 @@ test("discoverability metadata identifies Nawy without loading external resource
   assert.match(html, /<link rel="canonical" href="https:\/\/nawy\.app\/">/);
   assert.match(html, /<meta property="og:title" content="ناوي \| من النية للتنفيذ">/);
   assert.match(html, /<meta property="og:url" content="https:\/\/nawy\.app\/">/);
-  assert.match(html, /<meta property="og:image" content="https:\/\/nawy\.app\/icon-512\.png">/);
-  assert.match(html, /<meta name="twitter:card" content="summary">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/nawy\.app\/og-cover\.png">/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
   assert.match(html, /"@type": "WebApplication"/);
-  assert.ok(fs.existsSync(path.join(ROOT, "icon-512.png")), "social preview image missing");
+  assert.ok(fs.existsSync(path.join(ROOT, "og-cover.png")), "social preview image missing");
 });
 
 test("Google Identity is loaded on demand, and Cairo is served locally", () => {
