@@ -46,7 +46,7 @@ before(async () => {
   browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true });
   page = await ctx.newPage();
-  page.on("pageerror", e => errors.push(String(e)));
+  page.on("pageerror", e => errors.push(String(e.stack || e)));
   await page.route("**/*", route => (route.request().url().startsWith(base) ? route.continue() : route.abort()));
   await page.goto(`${base}/index.html`);
   await page.waitForFunction(
