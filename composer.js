@@ -19,8 +19,8 @@ function getComposerPlaceholder() {
 // browsers position against the full layout viewport (i.e. behind the
 // keyboard) rather than the visible area.
 function syncComposerToViewport() {
-  const panel = $("#composerPanel");
-  if (!panel.classList.contains("open")) return;
+  const panel = document.getElementById("composerPanel");
+  if (!panel || !panel.classList.contains("open")) return;
   if (!window.visualViewport) return;
   const vv = window.visualViewport;
   const offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);

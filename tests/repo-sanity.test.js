@@ -66,7 +66,9 @@ test("JavaScript files parse", () => {
 
 test("inline scripts in index.html parse", () => {
   const html = read("index.html");
-  const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const scripts = [
+    ...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)
+  ].map(m => m[1]);
   assert.ok(scripts.length >= 1);
   scripts.forEach((code, i) => {
     assert.doesNotThrow(
@@ -392,11 +394,24 @@ test("no page loads anything from the network at startup (fonts, scripts, styles
 function externalResources(html) {
   return [
     ...html.matchAll(/<script[^>]*\bsrc="(https?:)?\/\/[^"]+"/g),
-    ...html.matchAll(/<link[^>]*\bhref="(https?:)?\/\/[^"]+"/g),
+    ...[...html.matchAll(/<link[^>]*\bhref="(https?:)?\/\/[^"]+"/g)].filter(m => !/\brel="canonical"/.test(m[0])),
     ...html.matchAll(/@import\s+(?:url\()?["']?https?:/g),
     ...html.matchAll(/url\(\s*["']?https?:/g)
   ].map(m => m[0]);
 }
+
+test("discoverability metadata identifies Nawy without loading external resources", () => {
+  const html = read("index.html");
+  assert.match(html, /<title>ناوي \| تطبيق عربي بسيط لنوايا اليوم والمهام<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]*تطبيق عربي بسيط[^"]*">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/nawy\.app\/">/);
+  assert.match(html, /<meta property="og:title" content="ناوي \| من النية للتنفيذ">/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/nawy\.app\/">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/nawy\.app\/icon-512\.png">/);
+  assert.match(html, /<meta name="twitter:card" content="summary">/);
+  assert.match(html, /"@type": "WebApplication"/);
+  assert.ok(fs.existsSync(path.join(ROOT, "icon-512.png")), "social preview image missing");
+});
 
 test("Google Identity is loaded on demand, and Cairo is served locally", () => {
   const html = read("index.html"),
@@ -483,8 +498,10 @@ test("index.html is markup only: no big inline script or stylesheet (only the ti
       ),
     "the only inline style is the first-paint background"
   );
-  const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
-  assert.equal(inline.length, 1, "only the theme boot script may stay inline (it must run before first paint)");
+  const inline = [
+    ...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)
+  ].map(m => m[1]);
+  assert.equal(inline.length, 1, "only the theme boot script may stay inline (structured data is not executable)");
   assert.ok(inline[0].split("\n").length < 60, "the inline boot script must stay small");
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\.css\?v=/);
   assert.match(html, /<script src="\.\/app\.js\?v=[^"]+"><\/script>/);
