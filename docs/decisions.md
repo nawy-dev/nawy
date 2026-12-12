@@ -970,3 +970,12 @@ Format: `ID — title`, then status, date, decision, reason, rejected alternativ
 - Removed: the "لون ناوي" row in settings, `.color-btn` styles and hit areas, `data-accent` in `index.html`, `appearance.js` and the boot cache, the `nawyColor` strings, the per-accent token overrides. The share image reads `--accent-ink`.
 - Kept on purpose: `settings.accent` stays in the Core settings and in backups so old backups still import and merge; it is ignored. The brand mark and icons are unchanged (one colour, decisions 120 and 121).
 - Tests: a sanity test checks that there is no picker and that every filled accent rule uses `--on-accent`. Version: 1.65.0.
+
+## 128 — Discoverability metadata for search and link sharing
+
+- Status: accepted
+- Date: 2026-12-12
+- Decision: `index.html` carries a descriptive Arabic title and meta description, an absolute canonical URL (`https://nawy.app/`), Open Graph and Twitter card metadata, and `WebApplication` structured data linking the site to the Facebook Page and GitHub repository. The existing `icon-512.png` is the social preview image until a dedicated 1200x630 cover is approved.
+- Why: the one-word title and missing social metadata made search results and shared links ambiguous, especially beside unrelated brands also named Nawy. The wording stays limited to what this app does: daily intentions and tasks, Arabic-first, offline, with data on the device.
+- Network rule: canonical and social metadata are not fetched when the app opens. The startup-network sanity test now exempts only `rel="canonical"` links and still rejects every external script, stylesheet, font, import, or CSS URL.
+- Version: 1.65.1.
