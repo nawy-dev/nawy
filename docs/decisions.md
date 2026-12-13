@@ -988,3 +988,11 @@ Format: `ID — title`, then status, date, decision, reason, rejected alternativ
 - Why: a 512x512 icon preview is small and square in link shares; a dedicated 1200x630 cover is the size Facebook and X render as a large card.
 - Network/offline rule: the cover is fetched only by link-preview crawlers, never when the app opens, so it is deliberately not precached in `APP_SHELL` and adds nothing to the offline shell or startup. Canonical/OG/Twitter metadata remain exempt from the startup-network test exactly as in decision 128.
 - Version: 1.65.2.
+
+## 130 — robots.txt and sitemap.xml at the site root (completes decision 128)
+
+- Status: accepted
+- Date: 2026-12-13
+- Decision: `robots.txt` allows all crawlers and points to `https://nawy.app/sitemap.xml`; the sitemap lists only the homepage, like the subdomain apps. Both are root static files published automatically by `scripts/build-site.js`.
+- Why: the main domain was the only Nawy surface without them (both 404), so Search Console had no sitemap to submit for `nawy.app` itself.
+- Network/offline rule: crawler-only files, never fetched when the app opens and deliberately not precached in `APP_SHELL`, like the social cover in decision 129. No app file changed, so no version bump: nothing needs to reach installed users.
