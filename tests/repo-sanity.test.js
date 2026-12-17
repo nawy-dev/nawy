@@ -384,7 +384,7 @@ test("update banner strings exist in Arabic and English", () => {
 
 test("no page loads anything from the network at startup (fonts, scripts, styles are local)", () => {
   const pages = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
-  assert.ok(pages.includes("index.html") && pages.includes("game.html"));
+  assert.ok(pages.includes("index.html"));
   const external = [];
   for (const page of [...pages, "styles.css"])
     external.push(...externalResources(read(page)).map(x => page + ": " + x));
@@ -479,9 +479,6 @@ test("the header mark is the Nawy noon grid and both pages use the shared icon f
   );
   assert.ok(!html.includes("#29CAC0"), "the header mark is one colour (currentColor), not the colour grid");
   assert.ok(!html.includes("M256 256H353.783"), "the old dot-and-slash symbol must be gone");
-  const game = read("game.html");
-  assert.ok(!/href="data:image/.test(game), "game.html must not embed icon data URIs");
-  assert.ok(game.includes('href="apple-touch-icon.png"') && game.includes('href="favicon.svg"'));
 });
 
 // ---------- هيكل الصفحة: HTML وCSS وJS في ملفات منفصلة ----------
@@ -619,37 +616,6 @@ test("manual export counts as a backup and permanent deletes are undoable", () =
   assert.match(taskActions, /showToast\(t\("deletedForeverToast"\), true,/);
   assert.match(taskActions, /showToast\(t\("deleteAllDoneToast"\), true,/);
   assert.match(read("backup-status.js"), /navigator\.storage\.persist/);
-});
-
-test("game.html loads game.js (no inline game script) with the same ?v= as the app", () => {
-  const game = read("game.html");
-  assert.ok(
-    !/<script(?![^>]*\b(?:src=|type="importmap"))[^>]*>[\s\S]*?<\/script>/.test(game),
-    "game.html must have no inline script"
-  );
-  const v = game.match(/<script type="module" src="\.\/game\.js\?v=([\w.]+)"><\/script>/);
-  assert.ok(v, "game.html must load game.js as a module with ?v=");
-  const sw =
-    read("service-worker.js").match(/CACHE_NAME = "nawy-v([\w.]+)"/) ||
-    read("service-worker.js").match(/CACHE_NAME\s*=\s*["'][^"']*?([\d.]+)["']/);
-  assert.ok(sw && sw[1] === v[1], "game.js ?v= must equal the app version: " + (sw && sw[1]) + " vs " + v[1]);
-  assert.ok(fs.existsSync(path.join(ROOT, "game.js")));
-  // الوحدات بتتحمّل عن طريق importmap في game.html: كل مدخل لازم يشاور على ملف موجود بنفس ?v=،
-  // وكل import في اللعبة لازم يستخدم اسم من الـ map (مش مسار نسبي بدون ?v=)
-  const map = game.match(/<script type="importmap">([\s\S]*?)<\/script>/);
-  assert.ok(map, "game.html must have an importmap");
-  const imports = JSON.parse(map[1]).imports;
-  for (const [name, target] of Object.entries(imports)) {
-    const m = target.match(/^\.\/([^?]+)\?v=([\w.]+)$/);
-    assert.ok(m && m[2] === v[1], "importmap " + name + " must carry the app version: " + target);
-    assert.ok(fs.existsSync(path.join(ROOT, m[1])), "importmap target missing: " + target);
-  }
-  const files = ["game.js", ...fs.readdirSync(path.join(ROOT, "game")).map(f => "game/" + f)];
-  for (const f of files) {
-    for (const m of read(f).matchAll(/(?:import|export)[^;]*?from\s+"([^"]+)"/g)) {
-      assert.ok(imports[m[1]], f + ": import must use an importmap name: " + m[1]);
-    }
-  }
 });
 
 test("the menu shows the app version and an update row (decision 081)", () => {
@@ -803,20 +769,6 @@ test("the install prompt is a header button (no bottom banner) and the startup r
   assert.ok(!app.includes("runDailyReminderCheck") && !read("reminders.js").includes("runDailyReminderCheck"));
   assert.ok(!read("reminders.js").includes("showToast(`🌱"), "no reminder toast at startup");
   assert.ok(app.includes("refreshInstallButton();") && read("banners.js").includes("display-mode"));
-});
-
-test("the game page works offline from the first visit: game.html, its modules and fonts are precached", () => {
-  const sw = read("service-worker.js");
-  const game = read("game.html");
-  const v = game.match(/game\.js\?v=([\w.]+)/)[1];
-  const modules = [...game.matchAll(/"nawy-game\/[\w-]+": "\.\/(game\/[\w-]+\.js)\?v=([\w.]+)"/g)];
-  assert.ok(modules.length >= 20, "game importmap entries not found");
-  const wanted = ["./game.html", `./game.js?v=${v}`, ...modules.map(m => `./${m[1]}?v=${m[2]}`)];
-  for (const [, , ver] of modules) assert.equal(ver, v, "every game module uses the page version");
-  const fonts = [...game.matchAll(/url\("\.\/(fonts\/[\w.-]+)"\)/g)].map(m => `./${m[1]}`);
-  assert.ok(fonts.includes("./fonts/press-start-2p.woff2") && fonts.includes("./fonts/handjet-ar.woff"));
-  const missing = [...wanted, ...fonts].filter(entry => !sw.includes(`"${entry}"`));
-  assert.deepEqual(missing, [], "not in APP_SHELL: " + missing.join(", "));
 });
 
 test("archive-view.js is an ES module: the archive screen model lives there, archive-stats.js only passes state in", () => {

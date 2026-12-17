@@ -40,7 +40,6 @@ npm test
 1. `CACHE_NAME` في `service-worker.js`
 2. `?v=` على رابط `manifest.json` و`styles.css` و`translations.js` و`sounds.js` و`share.js` و`sheet-gestures.js` و`banners.js` و`date-format.js` و`archive-view.js` و`app.js` و`nawy-data.js` و`nawy-storage.js` و`nawy-backup.js` و`nawy-ui.js` في `index.html`
 3. `importScripts(...)` و`APP_SHELL` في `service-worker.js`
-4. `?v=` على رابط `game.js` في `game.html` وعلى كل وحدة في الـ importmap اللي في `game.html` (نفس الرقم)
 
 التحديث يظهر للمستخدم كشريط «نسخة جديدة متاحة»، ولا يُعاد تحميل الصفحة بدون موافقته.
 
@@ -67,8 +66,6 @@ npm test
 | `brand/` | الهوية (شبكة الظهر أحادية اللون): المواصفات (`SPEC.md`) وسكربت يرسم كل الأيقونات وملفات `svg/`. لا يُنشر |
 | `fonts/` | خط Cairo محلي (woff2، عربي + لاتيني) وترخيصه OFL |
 | `service-worker.js` | الكاش وبلا إنترنت والتذكير اليومي |
-| `game.html` | لعبة «خذ استراحة» |
-| `game.js` + `game/*.js` | توصيل اللعبة + وحدات ES (state, update, render, input, flow, ...) بتتحمّل عبر importmap في `game.html` |
 | `scripts/build-site.js` | يجهّز `_site/` للنشر |
 | `tests/` | الاختبارات |
 | `docs/decisions.md` | سجل القرارات المعمارية ولماذا اتُّخذت |

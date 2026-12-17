@@ -996,3 +996,12 @@ Format: `ID — title`, then status, date, decision, reason, rejected alternativ
 - Decision: `robots.txt` allows all crawlers and points to `https://nawy.app/sitemap.xml`; the sitemap lists only the homepage, like the subdomain apps. Both are root static files published automatically by `scripts/build-site.js`.
 - Why: the main domain was the only Nawy surface without them (both 404), so Search Console had no sitemap to submit for `nawy.app` itself.
 - Network/offline rule: crawler-only files, never fetched when the app opens and deliberately not precached in `APP_SHELL`, like the social cover in decision 129. No app file changed, so no version bump: nothing needs to reach installed users.
+
+## 131 — The game moves to its own repository and site (supersedes 050–079, 111, 123 for the game)
+
+- Status: accepted (on branch `extract-game`; merge only after `run.nawy.app` is live)
+- Date: 2026-12-17
+- Decision: «Take a break» game now lives in `nawy-dev/run`, published at `https://run.nawy.app/`, built on the Nawy design system (vector glyphs instead of emoji, own tokens/components, own PWA service worker). This repo no longer contains `game.html`, `game.js`, `game/`, the game tests, or the game-only fonts (Press Start 2P, Handjet). The menu item `#runBtn` opens `https://run.nawy.app/`.
+- Why: the game had its own architecture, tests, fonts and offline shell inside the task app; a separate repository lets it follow the design system and ship independently, and shrinks the task app's offline shell.
+- Network/offline rule: the game is no longer precached by this service worker, so it needs one online visit to `run.nawy.app` before it works offline. Opening it is an explicit user action (a menu tap), not startup traffic. `localStorage` is per origin, so the game's best score and mute setting start fresh on the new origin.
+- Version: 1.66.0.

@@ -49,11 +49,6 @@ export default [
     languageOptions: { sourceType: "script", ecmaVersion: 2022, globals: { ...globals.browser, ...appGlobals } }
   },
   {
-    // اللعبة: وحدات ES أصلية (game.html بيحمّل game.js بـ type="module")
-    files: ["game.js", "game/*.js"],
-    languageOptions: { sourceType: "module", ecmaVersion: 2022, globals: { ...globals.browser, ...appGlobals } }
-  },
-  {
     // sounds.js: ES module؛ الدوال بتاخد settings كمعامل
     files: ["sounds.js"],
     languageOptions: {
